@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subham Thapa Magar - CET138 ePortfolio</title>
+    <meta name="description" content="Subham Thapa Magar's CET138 ePortfolio, showcasing expertise in Full Stack Development, HTML, CSS, Bootstrap, and JavaScript with interactive demos and advanced animations.">
+    <meta name="author" content="Subham Thapa Magar">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous">
+    <style>
+        :root {
+            --primary-color: #0B3C49;
+            --secondary-color: #FF6B6B;
+            --accent-color: #F4F1BB;
+            --light-color: #E0E0E0;
+            --dark-color: #1D1D1D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+            color: var(--dark-color);
+            background: linear-gradient(to bottom, var(--light-color), var(--primary-color));
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(11, 60, 73, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--accent-color);
+            font-size: 2.3rem;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-link {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin: 0 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--accent-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23F4F1BB" fill-opacity="0.3" d="M0,192L48,176C96,160,192,128,288,133.3C384,139,480,181,576,186.7C672,192,768,160,864,149.3C960,139,1056,149,1152,149.3C1248,149,1344,139,1392,133.3L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+            transform: translateY(0);
+            animation: parallaxWave 15s linear infinite;
+        }
+
+        @keyframes parallaxWave {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50px); }
+        }
+
+        .profile-img {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid rgba(244, 241, 187, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            animation: floatRotate 8s ease-in-out infinite;
+        }
+
+        @keyframes floatRotate {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(15deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+            scroll-margin-top: 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            position: relative;
+            animation: slideIn 1s ease-out;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+            border-radius: 3px;
+        }
+
+        @keyframes slideIn {
+            0% { opacity: 0; transform: translateX(-50px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Card Styles */
+        .skill-card {
+            background: var(--light-color);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            position: relative;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-card .card-header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: var(--accent-color);
+            padding: 25px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .skill-card .card-body {
+            padding: 30px;
+        }
+
+        /* 3D Tilt Effect */
+        .skill-card.tilt {
+            transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+            transition: transform 0.2s ease;
+        }
+
+        /* Demo Links */
+        .demo-link {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+            color: var(--dark-color);
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            margin-top: 20px;
+        }
+
+        .demo-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.5);
+            color: var(--dark-color);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: var(--accent-color);
+            padding: 50px 0;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: rgba(244, 241, 187, 0.2);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            color: var(--accent-color);
+            margin: 0 15px;
+            transition: all 0.4s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-8px) rotate(360deg);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 20px;
+            background: var(--light-color);
+        }
+
+        .modal-header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: var(--accent-color);
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-body pre {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            overflow-x: auto;
+        }
+
+        .demo-preview {
+            border: 2px solid var(--secondary-color);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            background: white;
+            max-height: 450px;
+            overflow: auto;
+        }
+
+        /* Dark Theme */
+        .dark-theme {
+            background: var(--dark-color);
+            color: var(--accent-color);
+        }
+
+        .dark-theme .skill-card {
+            background: #2A2A2A;
+        }
+
+        .dark-theme .navbar {
+            background: rgba(11, 60, 73, 0.95) !important;
+        }
+
+        .dark-theme .modal-content {
+            background: #2A2A2A;
+        }
+
+        .dark-theme .modal-body pre {
+            background: #1D1D1D;
+        }
+
+        .dark-theme .demo-preview {
+            background: #1D1D1D;
+            border-color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Subham Thapa Magar</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#fullstack">Full Stack</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#html">HTML</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#css">CSS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#bootstrap">Bootstrap</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#javascript">JavaScript</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-7">
+                    <h1 class="display-3 fw-bold">Subham Thapa Magar</h1>
+                    <h2 class="mb-4">CET138 ePortfolio</h2>
+                    <p class="lead">Explore my mastery in Full Stack Development, HTML, CSS, Bootstrap, and JavaScript through interactive demos and stunning animations. A University of Sunderland Computer Science student dedicated to crafting high-performance web solutions.</p>
+                    <a href="#fullstack" class="demo-link">Discover My Work</a>
+                </div>
+                <div class="col-md-5 text-center">
+                    <img src="Subham.jpeg" alt="Subham Thapa Magar" class="profile-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Stack Development Section -->
+    <section id="fullstack" class="bg-light">
+        <div class="container">
+            <h2 class="section-title">Full Stack Development</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="skill-card tilt">
+                        <div class="card-header">
+                            <i class="fas fa-layer-group me-2"></i> Full Stack Overview
+                        </div>
+                        <div class="card-body">
+                            <p>Full Stack Development combines front-end and back-end expertise to deliver scalable, performant web applications with seamless integration.</p>
+                            <h5>Key Technologies:</h5>
+                            <ul>
+                                <li>Front-end: Vue.js, React</li>
+                                <li>Back-end: Laravel, Node.js</li>
+                                <li>Databases: PostgreSQL, MongoDB</li>
+                                <li>DevOps: Docker, CI/CD</li>
+                            </ul>
+                            <a href="#fullstackDemoModal" class="demo-link" data-bs-toggle="modal" data-bs-target="#fullstackDemoModal">View Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="skill-card tilt">
+                        <div class="card-header">
+                            <i class="fas fa-code me-2"></i> Full Stack Example
+                        </div>
+                        <div class="card-body">
+                            <p>A sample full stack application structure:</p>
+                            <pre><code>// Frontend (Vue.js)
+const app = createApp({
+    data() { return { message: 'Connected to Backend' }; }
+}).mount('#app');
+
+// Backend (Laravel)
+Route::get('/api/data', function () {
+    return ['message' => 'Data from Laravel backend'];
+});</code></pre>
+                            <a href="#fullstackExamplesModal" class="demo-link" data-bs-toggle="modal" data-bs-target="#fullstackExamplesModal">More Examples</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HTML Section -->
+    <section id="html">
+        <div class="container">
+            <h2 class="section-title">HTML</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="skill-card tilt">
+                        <div class="card-header">
+                            <i class="fab fa-html5 me-2"></i> HTML5
+                        </div>
+                        <div class="card-body">
+                            <p>HTML5 provides a robust foundation for web pages, prioritizing semantic structure and accessibility.</p>
+                            <h5>Key Skills:</h5>
+                            <ul>
+                                <li>Semantic elements</li>
+                                <li>Forms and validation</li>
+                                <li>Canvas integration</li>
+                                <li>ARIA attributes</li>
+                            </ul>
+                            <a href="#htmlDemoModal" class="demo-link" data-bs-toggle="modal" data-bs-target="#htmlDemoModal">View Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="skill-card tilt">
+                        <div class="card-header">
+                            <i class="fas fa-code me-2"></i> HTML Example
+                        </div>
+                        <div class="card-body">
+                            <p>Semantic page structure:</p>
+                            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Sample Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;Header&lt;/header&gt;
+    &lt;nav&gt;Navigation&lt;/nav&gt;
+    &lt;main&gt;Content&lt;/main&gt;
+    &lt;footer&gt;Footer&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                            <a href="#htmlExamplesModal" class="demo-link" data-bs-toggle="modal" data-bs-target="#htmlExamplesModal">More Examples</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CSS Section -->
+    <section id="css" class="bg-light">
+        <div class="container">
+            <h2 class="section-title">CSS</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="skill-card tilt">
+                        <div class="card-header">
+                            <i class="fab fa-css3-alt me-2"></i> CSS3
+                        </div>
+                        <div class="card-body">
+                            <p>CSS3 enables visually stunning and responsive designs with advanced animations and layouts.</p>
+                            <h5>Key Skills:</h5>
+                            <ul>
+                                <li>Grid and Flexbox</li>
+                                <li>Transitions and animations</li>
+                                <li>Custom properties</li>
+                                <li>Responsive media queries</li>
+                            </ul>
+                            <a href="#cssDemoModal" class="demo-link" data-bs-toggle="modal" data-bs-target="#cssDemoModal">View Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="skill-card tilt">
+                        <div class="card-header">
+                            <i class="fas fa-paint-brush me-2"></i> CSS Animation
+                        </div>
+                        <div class="card-body">
+                            <p>Dynamic animation example:</p>
+                            <div class="text-center">
+                                <div class="animated-box"></div>
+                            </div>
+                            <style>
+                                .animated-box {
+                                    width: 120px;
+                                    height: 120px;
+                                    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+                                    margin: 20px auto;
+                                    border-radius: 15px;
+                                    animation: spinScale 4s infinite ease-in-out;
+                                }
+                                @keyframes spinScale {
+                                    0% { transform: rotate(0deg) scale(1); }
+                                    50% { transform: rotate(180deg) scale(1.3); }
+                                    100% { transform: rotate(360deg) scale(1); }
+                                }
+                            </style>
+                            <pre><code>.animated-box {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(45deg, #0B3C49, #FF6B6B);
+    animation: spinScale 4s infinite ease-in-out;
+}
+@keyframes spinScale {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.3); }
+    100% { transform: rotate(360deg) scale(1); }
+}</code></pre>
+                            <a href="#cssExamplesModal" class="demo-link" data-bs-toggle="modal" data-bs-target="#cssExamplesModal">More Animations</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap Section -->
+    <section id="bootstrap">
+        <div class="container">
+            <h2 class="section-title">Bootstrap</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="skill-card tilt">
+                        <div class="card-header">
+                            <i class="fab fa-bootstrap me-2"></i> Bootstrap 5
+                        </div>
+                        <div class="card-body">
+                            <p>Bootstrap 5 accelerates development with reusable components and responsive layouts.</p>
+                            <h5>Key Skills:</h5>
+                            <ul>
+                                <li>Grid system mastery</li>
+                                <li>Custom components</li>
+                                <li>Utility classes</li>
+                                <li>Responsive breakpoints</li>
+                            </ul>
+                            <a href="#bootstrapDemoModal" class="demo-link" data-bs-toggle="modal" data-bs-target="#bootstrapDemoModal">View Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="skill-card tilt">
+                        <div class="card-header">
+                            <i class="fas fa-mobile-alt me-2"></i> Responsive Layout
+                        </div>
+                        <div class="card-body">
+                            <p>Sample responsive grid:</p>
+                            <div class="demo-preview">
+                                <div class="row g-3">
+                                    <div class="col-sm-6 col-md-3"><div class="card"><div class="card-body">Card 1</div></div></div>
+                                    <div class="col-sm-6 col-md-3"><div class="card"><div class="card-body">Card 2</div></div></div>
+                                    <div class="col-sm-6 col-md-3"><div class="card"><div class="card-body">Card 3</div></div></div>
+                                    <div class="col-sm-6 col-md-3"><div class="card"><div class="card-body">Card 4</div></div></div>
+                                </div>
+                            </div>
+                            <pre><code>&lt;div class="row g-3"&gt;
+    &lt;div class="col-sm-6 col-md-3"&gt;&lt;div class="card"&gt;Card 1&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="col-sm-6 col-md-3"&gt;&lt;div class="card"&gt;Card 2&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="col-sm-6 col-md-3"&gt;&lt;div class="card"&gt;Card 3&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="col-sm-6 col-md-3"&gt;&lt;div class="card"&gt;Card 4&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                            <a href="#bootstrapExamplesModal" class="demo-link" data-bs-toggle="modal" data-bs-target="#bootstrapExamplesModal">More Examples</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Section -->
+    <section id="javascript" class="bg-light">
+        <div class="container">
+            <h2 class="section-title">JavaScript</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="skill-card tilt">
+                        <div class="card-header">
+                            <i class="fab fa-js-square me-2"></i> JavaScript ES6+
+                        </div>
+                        <div class="card-body">
+                            <p>JavaScript powers dynamic, user-friendly web experiences with modern programming paradigms.</p>
+                            <h5>Key Skills:</h5>
+                            <ul>
+                                <li>DOM manipulation</li>
+                                <li>Async programming</li>
+                                <li>ES6+ features</li>
+                                <li>API integration</li>
+                            </ul>
+                            <a href="#javascriptDemoModal" class="demo-link" data-bs-toggle="modal" data-bs-target="#javascriptDemoModal">View Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="skill-card tilt">
+                        <div class="card-header">
+                            <i class="fas fa-code me-2"></i> Interactive Example
+                        </div>
+                        <div class="card-body">
+                            <p>Theme toggle example:</p>
+                            <div class="text-center mb-3">
+                                <button id="theme-toggle" class="demo-link">Toggle Dark Mode</button>
+                            </div>
+                            <pre><code>const toggle = document.getElementById('theme-toggle');
+toggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-theme');
+});</code></pre>
+                            <a href="#javascriptExamplesModal" class="demo-link" data-bs-toggle="modal" data-bs-target="#javascriptExamplesModal">More Examples</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Me</h2>
+            <form class="row g-3 needs-validation" novalidate>
+                <div class="col-md-6">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="name" required>
+                    <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" required>
+                    <div class="invalid-feedback">Please enter a valid email.</div>
+                </div>
+                <div class="col-12">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                    <div class="invalid-feedback">Please enter a message.</div>
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="demo-link">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <h3>Subham Thapa Magar</h3>
+            <p>CET138 ePortfolio - University of Sunderland</p>
+            <div class="social-links">
+                <a href="https://github.com/subham-thapa-magar" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/in/subham-thapa-magar" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://twitter.com/subham-thapa-magar" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="mailto:subham.thapa.magar@example.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p class="mt-3">&copy; 2025 Subham Thapa Magar. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Full Stack Demo Modal -->
+    <div class="modal fade" id="fullstackDemoModal" tabindex="-1" aria-labelledby="fullstackDemoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="fullstackDemoModalLabel">Full Stack Live Demo</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Task Manager App Preview</h6>
+                    <div class="demo-preview">
+                        <div class="input-group mb-3">
+                            <input type="text" id="taskInputFullStack" class="form-control" placeholder="Add a task">
+                            <button id="addTaskFullStack" class="btn btn-primary">Add</button>
+                        </div>
+                        <ul id="taskListFullStack" class="list-group"></ul>
+                        <script>
+                            const taskInputFS = document.getElementById('taskInputFullStack');
+                            const addTaskBtnFS = document.getElementById('addTaskFullStack');
+                            const taskListFS = document.getElementById('taskListFullStack');
+                            let tasksFS = [];
+                            addTaskBtnFS.addEventListener('click', () => {
+                                const taskText = taskInputFS.value.trim();
+                                if (taskText) {
+                                    tasksFS.push(taskText);
+                                    const li = document.createElement('li');
+                                    li.className = 'list-group-item';
+                                    li.textContent = taskText;
+                                    taskListFS.appendChild(li);
+                                    taskInputFS.value = '';
+                                }
+                            });
+                        </script>
+                    </div>
+                    <pre><code>// Vue.js Frontend
+const app = createApp({
+    data() { return { tasks: [], newTask: '' }; },
+    methods: {
+        addTask() {
+            if (this.newTask) this.tasks.push(this.newTask);
+            this.newTask = '';
+        }
+    }
+}).mount('#app');
+
+// Laravel Backend
+Route::post('/api/tasks', function (Request $request) {
+    return ['task' => $request->task];
+});</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full Stack Examples Modal -->
+    <div class="modal fade" id="fullstackExamplesModal" tabindex="-1" aria-labelledby="fullstackExamplesModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="fullstackExamplesModalLabel">More Full Stack Examples</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>User Profile Preview</h6>
+                    <div class="demo-preview">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>User Profile</h5>
+                                <p>Name: Subham Thapa Magar</p>
+                                <p>Email: subham@example.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <pre><code>// Vue.js Component
+const Profile = {
+    data() { return { user: { name: 'Subham Thapa Magar', email: 'subham@example.com' } }; }
+};
+
+// Laravel Route
+Route::get('/api/user', function () {
+    return ['name' => 'Subham Thapa Magar', 'email' => 'subham@example.com'];
+});</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HTML Demo Modal -->
+    <div class="modal fade" id="htmlDemoModal" tabindex="-1" aria-labelledby="htmlDemoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="htmlDemoModalLabel">HTML Live Demo</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Semantic Article Layout</h6>
+                    <div class="demo-preview">
+                        <article>
+                            <header><h3>Article Title</h3></header>
+                            <p>This article showcases semantic HTML for better accessibility.</p>
+                            <footer>Published by Subham</footer>
+                        </article>
+                    </div>
+                    <pre><code>&lt;article&gt;
+    &lt;header&gt;&lt;h3&gt;Article Title&lt;/h3&gt;&lt;/header&gt;
+    &lt;p&gt;This article showcases semantic HTML...&lt;/p&gt;
+    &lt;footer&gt;Published by Subham&lt;/footer&gt;
+&lt;/article&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HTML Examples Modal -->
+    <div class="modal fade" id="htmlExamplesModal" tabindex="-1" aria-labelledby="htmlExamplesModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="htmlExamplesModalLabel">More HTML Examples</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Accessible Navigation</h6>
+                    <div class="demo-preview">
+                        <nav aria-label="Sample navigation">
+                            <ul class="nav">
+                                <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                                <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <pre><code>&lt;nav aria-label="Sample navigation"&gt;
+    &lt;ul class="nav"&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;About&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CSS Demo Modal -->
+    <div class="modal fade" id="cssDemoModal" tabindex="-1" aria-labelledby="cssDemoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cssDemoModalLabel">CSS Live Demo</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Animated Card Hover</h6>
+                    <div class="demo-preview">
+                        <style>
+                            .css-demo-card {
+                                width: 200px;
+                                height: 100px;
+                                background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+                                border-radius: 10px;
+                                margin: 20px auto;
+                                transition: transform 0.4s ease, box-shadow 0.4s ease;
+                            }
+                            .css-demo-card:hover {
+                                transform: scale(1.1) rotate(5deg);
+                                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+                            }
+                        </style>
+                        <div class="css-demo-card"></div>
+                    </div>
+                    <pre><code>.css-demo-card {
+    width: 200px;
+    height: 100px;
+    background: linear-gradient(45deg, #0B3C49, #FF6B6B);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.css-demo-card:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CSS Examples Modal -->
+    <div class="modal fade" id="cssExamplesModal" tabindex="-1" aria-labelledby="cssExamplesModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cssExamplesModalLabel">More CSS Examples</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Gradient Text Animation</h6>
+                    <div class="demo-preview">
+                        <style>
+                            .gradient-text {
+                                font-size: 1.5rem;
+                                background: linear-gradient(45deg, var(--secondary-color), var(--accent-color));
+                                -webkit-background-clip: text;
+                                background-clip: text;
+                                color: transparent;
+                                animation: gradientFlow 3s ease infinite;
+                                background-size: 200%;
+                            }
+                            @keyframes gradientFlow {
+                                0% { background-position: 0% 50%; }
+                                50% { background-position: 100% 50%; }
+                                100% { background-position: 0% 50%; }
+                            }
+                        </style>
+                        <div class="gradient-text">Animated Text</div>
+                    </div>
+                    <pre><code>.gradient-text {
+    background: linear-gradient(45deg, #FF6B6B, #F4F1BB);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientFlow 3s ease infinite;
+}
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Demo Modal -->
+    <div class="modal fade" id="bootstrapDemoModal" tabindex="-1" aria-labelledby="bootstrapDemoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="bootstrapDemoModalLabel">Bootstrap Live Demo</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Dynamic Accordion</h6>
+                    <div class="demo-preview">
+                        <div class="accordion" id="accordionDemo">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOneDemo">
+                                        Section 1
+                                    </button>
+                                </h2>
+                                <div id="collapseOneDemo" class="accordion-collapse collapse show">
+                                    <div class="accordion-body">
+                                        Interactive accordion content.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwoDemo">
+                                        Section 2
+                                    </button>
+                                </h2>
+                                <div id="collapseTwoDemo" class="accordion-collapse collapse">
+                                    <div class="accordion-body">
+                                        More content here.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <pre><code>&lt;div class="accordion" id="accordionDemo"&gt;
+    &lt;div class="accordion-item"&gt;
+        &lt;h2 class="accordion-header"&gt;
+            &lt;button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#collapseOneDemo"&gt;
+                Section 1
+            &lt;/button&gt;
+        &lt;/h2&gt;
+        &lt;div id="collapseOneDemo" class="accordion-collapse collapse show"&gt;
+            &lt;div class="accordion-body"&gt;Interactive accordion content.&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Examples Modal -->
+    <div class="modal fade" id="bootstrapExamplesModal" tabindex="-1" aria-labelledby="bootstrapExamplesModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="bootstrapExamplesModalLabel">More Bootstrap Examples</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Modal Popup Example</h6>
+                    <div class="demo-preview">
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#nestedModal">
+                            Open Nested Modal
+                        </button>
+                        <div class="modal fade" id="nestedModal" tabindex="-1" aria-labelledby="nestedModalLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="nestedModalLabel">Nested Modal</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        This is a nested modal example.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <pre><code>&lt;button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#nestedModal"&gt;
+    Open Nested Modal
+&lt;/button&gt;
+&lt;div class="modal fade" id="nestedModal" tabindex="-1"&gt;
+    &lt;div class="modal-dialog"&gt;
+        &lt;div class="modal-content"&gt;
+            &lt;div class="modal-header"&gt;
+                &lt;h5 class="modal-title"&gt;Nested Modal&lt;/h5&gt;
+                &lt;button type="button" class="btn-close" data-bs-dismiss="modal"&gt;&lt;/button&gt;
+            &lt;/div&gt;
+            &lt;div class="modal-body"&gt;This is a nested modal example.&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Demo Modal -->
+    <div class="modal fade" id="javascriptDemoModal" tabindex="-1" aria-labelledby="javascriptDemoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="javascriptDemoModalLabel">JavaScript Live Demo</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Interactive Task Manager</h6>
+                    <div class="demo-preview">
+                        <div class="input-group mb-3">
+                            <input type="text" id="taskInputJS" class="form-control" placeholder="Add a task">
+                            <button id="addTaskJS" class="btn btn-primary">Add</button>
+                        </div>
+                        <ul id="taskListJS" class="list-group"></ul>
+                        <script>
+                            const taskInputJS = document.getElementById('taskInputJS');
+                            const addTaskBtnJS = document.getElementById('addTaskJS');
+                            const taskListJS = document.getElementById('taskListJS');
+                            let tasksJS = [];
+                            addTaskBtnJS.addEventListener('click', () => {
+                                const taskText = taskInputJS.value.trim();
+                                if (taskText) {
+                                    tasksJS.push(taskText);
+                                    const li = document.createElement('li');
+                                    li.className = 'list-group-item';
+                                    li.textContent = taskText;
+                                    taskListJS.appendChild(li);
+                                    taskInputJS.value = '';
+                                }
+                            });
+                        </script>
+                    </div>
+                    <pre><code>const taskInput = document.getElementById('taskInputJS');
+const addTaskBtn = document.getElementById('addTaskJS');
+const taskList = document.getElementById('taskListJS');
+let tasks = [];
+addTaskBtn.addEventListener('click', () => {
+    const taskText = taskInput.value.trim();
+    if (taskText) {
+        tasks.push(taskText);
+        const li = document.createElement('li');
+        li.className = 'list-group-item';
+        li.textContent = taskText;
+        taskList.appendChild(li);
+        taskInput.value = '';
+    }
+});</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Examples Modal -->
+    <div class="modal fade" id="javascriptExamplesModal" tabindex="-1" aria-labelledby="javascriptExamplesModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="javascriptExamplesModalLabel">More JavaScript Examples</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Dynamic Color Picker</h6>
+                    <div class="demo-preview">
+                        <input type="color" id="colorPicker" value="#FF6B6B">
+                        <p>Background Color: <span id="colorValue">#FF6B6B</span></p>
+                        <div id="colorPreview" style="width: 100px; height: 100px; background: #FF6B6B; border-radius: 10px;"></div>
+                        <script>
+                            const colorPicker = document.getElementById('colorPicker');
+                            const colorValue = document.getElementById('colorValue');
+                            const colorPreview = document.getElementById('colorPreview');
+                            colorPicker.addEventListener('input', () => {
+                                const color = colorPicker.value;
+                                colorValue.textContent = color;
+                                colorPreview.style.background = color;
+                            });
+                        </script>
+                    </div>
+                    <pre><code>const colorPicker = document.getElementById('colorPicker');
+const colorValue = document.getElementById('colorValue');
+const colorPreview = document.getElementById('colorPreview');
+colorPicker.addEventListener('input', () => {
+    const color = colorPicker.value;
+    colorValue.textContent = color;
+    colorPreview.style.background = color;
+});</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Theme toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const body = document.body;
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark-theme');
+                themeToggle.textContent = body.classList.contains('dark-theme') ? 'Switch to Light Mode' : 'Toggle Dark Mode';
+                localStorage.setItem('theme', body.classList.contains('dark-theme') ? 'dark' : 'light');
+            });
+
+            // Load saved theme
+            if (localStorage.getItem('theme') === 'dark') {
+                body.classList.add('dark-theme');
+                themeToggle.textContent = 'Switch to Light Mode';
+            }
+
+            // Scroll animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            document.querySelectorAll('.skill-card').forEach(el => observer.observe(el));
+
+            // Smooth scrolling
+            document.querySelectorAll('a.nav-link').forEach(anchor => {
+                anchor.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    try {
+                        document.querySelector(anchor.getAttribute('href')).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    } catch (e) {
+                        console.warn('Scroll target not found:', e);
+                    }
+                });
+            });
+
+            // Form validation
+            const form = document.querySelector('form');
+            form.addEventListener('submit', (e) => {
+                if (!form.checkValidity()) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            });
+
+            // 3D Tilt effect for cards
+            document.querySelectorAll('.skill-card.tilt').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const tiltX = (y - centerY) / centerY * 10;
+                    const tiltY = -(x - centerX) / centerX * 10;
+                    card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+                });
+            });
+
+            // Modal error handling
+            document.querySelectorAll('[data-bs-toggle="modal"]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const target = btn.getAttribute('data-bs-target');
+                    if (!document.querySelector(target)) {
+                        e.preventDefault();
+                        alert('Modal not found. Please check the page configuration.');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
